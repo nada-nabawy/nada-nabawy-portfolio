@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The creative portfolio of Nada Nabawy — media production, videography, content creation, audio, and events.">
+  <title>Nada Nabawy | Media & Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="top-line"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Nada Nabawy home"><span class="brand-mark">N</span><span>NADA NABAWY<span class="brand-sub">MEDIA · STORIES · EXPERIENCES</span></span></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#work">Portfolio</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="nav-contact">Contact ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> MEDIA & CREATIVE PORTFOLIO</p>
+        <h1>Every story deserve to be told.<br><em>I help bring them to life.</em></h1>
+        <p class="hero-intro">I’m Nada Nabawy, a Mass Communication graduate interested in visual storytelling, media preparation, content creation, audio, and bringing people together through meaningful experiences.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#work">Explore my work <span>↘</span></a>
+          <a class="text-link" href="#about">A little about me <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span><span>Curious mind. Creative eye. Stories with purpose.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Abstract black and ivory editorial artwork">
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="art-block"></div><div class="art-slice"></div>
+        <div class="art-caption">FRAME<br><span>01 / 08</span></div>
+        <div class="art-vertical">CREATIVE PRACTICE — CAIRO, EGYPT</div>
+      </div>
+      <div class="hero-bottom"><span>BASED IN CAIRO, EGYPT</span><span>OPEN TO CREATIVE OPPORTUNITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
+
+    <section class="intro-strip" id="about">
+      <p class="eyebrow">01 / ABOUT</p>
+      <div class="intro-content">
+        <h2>Creative work starts<br>with <em>curiosity.</em></h2>
+        <div>
+          <p>I’m a Mass Communication graduate specializing in Radio & Television. I enjoy exploring ideas, capturing moments, preparing stories, and contributing to projects that connect with people.</p>
+          <p>This portfolio brings together selected work across media and creative projects. Each project will include a short overview and a clear description of my contribution.</p>
+          <a class="text-link dark-link" href="#contact">Let’s connect <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="work">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / SELECTED WORK</p><h2>Explore the <em>portfolio.</em></h2></div>
+        <p class="section-aside">Choose a discipline to explore projects, process, and my role in each one.</p>
+      </div>
+      <div class="category-grid" id="category-grid"></div>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="skills-heading">
+        <p class="eyebrow">03 / WHAT I BRING</p>
+        <h2>A mix of creative<br><em>and practical skills.</em></h2>
+      </div>
+      <div class="skills-list">
+        <div><span>01</span><p>Videography & Visual Storytelling</p><b>↗</b></div>
+        <div><span>02</span><p>Content Creation & Short-form Video</p><b>↗</b></div>
+        <div><span>03</span><p>Media Preparation & Scriptwriting</p><b>↗</b></div>
+        <div><span>04</span><p>Voice-over & Audio Mixing</p><b>↗</b></div>
+        <div><span>05</span><p>Event Coordination & Teamwork</p><b>↗</b></div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-shape">N.</div>
+      <p class="eyebrow">04 / CONTACT</p>
+      <h2>Have a story<br>in mind? <em>Let’s talk.</em></h2>
+      <p class="contact-copy">I’m always interested in meaningful projects, creative collaborations, and opportunities to learn and grow.</p>
+      <a class="button button-dark" id="email-link" href="mailto:nadanabawy3@gmail.com">Get in touch <span>↗</span></a>
+      <div class="contact-foot"><span>NADA NABAWY</span><span>MEDIA · STORIES · EXPERIENCES</span><span>© <span id="year"></span></span></div>
+    </section>
+  </main>
+
+  <div class="project-overlay" id="project-overlay" aria-hidden="true">
+    <div class="project-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <button class="close-panel" id="close-panel" aria-label="Close project panel">×</button>
+      <p class="eyebrow" id="panel-eyebrow">PORTFOLIO / PROJECTS</p>
+      <h2 id="panel-title">Projects</h2>
+      <p class="panel-description" id="panel-description"></p>
+      <div class="project-list" id="project-list"></div>
+    </div>
+  </div>
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
