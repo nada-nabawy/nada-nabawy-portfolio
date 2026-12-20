@@ -1,3 +1,4 @@
+
 const grid = document.getElementById("category-grid");
 const overlay = document.getElementById("project-overlay");
 const closePanel = document.getElementById("close-panel");
@@ -5,7 +6,6 @@ const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 
 document.getElementById("year").textContent = new Date().getFullYear();
-
 
 async function loadPortfolioData() {
   if (
@@ -45,15 +45,12 @@ async function loadPortfolioData() {
           }));
       });
     }
-
   } catch (error) {
     console.error("Could not load online portfolio projects:", error);
   }
 }
 
-
 function renderCategories() {
-
   const categoryImages = {
     "videography": "01-Videography.png",
     "content-creation": "02-Content-Creation.png",
@@ -71,19 +68,11 @@ function renderCategories() {
       data-category="${escapeHTML(category.id)}"
       aria-label="Open ${escapeHTML(category.title)} projects"
     >
-
       <div class="category-visual">
-
         <img
           src="${categoryImages[category.id]}"
           alt="${escapeHTML(category.title)}"
-          style="
-            position:absolute;
-            inset:0;
-            width:100%;
-            height:100%;
-            object-fit:cover;
-          "
+          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
         >
 
         <span class="card-number" style="z-index:2;">
@@ -91,41 +80,31 @@ function renderCategories() {
         </span>
 
         <span class="card-arrow" style="z-index:2;">↗</span>
-
       </div>
 
       <div class="category-info">
-
         <h3>${escapeHTML(category.title)}</h3>
-
         <p>${escapeHTML(category.short)}</p>
 
         <div class="category-meta">
           <span>Explore section</span>
-
           <span>
             ${category.projects.length}
             ${category.projects.length === 1 ? "project" : "projects"}
           </span>
         </div>
-
       </div>
-
     </button>
   `).join("");
-
 
   grid.querySelectorAll(".category-card").forEach(card => {
     card.addEventListener("click", () => {
       openCategory(card.dataset.category);
     });
   });
-
 }
 
-
 function renderProject(project) {
-
   const mediaPath = project.media ? escapeHTML(project.media) : "";
   const imagePath = project.image ? escapeHTML(project.image) : "";
   const title = escapeHTML(project.title || "Project");
@@ -133,7 +112,6 @@ function renderProject(project) {
   let media = "";
 
   if (mediaPath && project.type === "video") {
-
     media = `
       <video
         controls
@@ -145,18 +123,14 @@ function renderProject(project) {
         Your browser does not support video playback.
       </video>
     `;
-
   } else if (mediaPath && project.type === "audio") {
-
     media = `
       <audio controls preload="metadata">
         <source src="${mediaPath}">
         Your browser does not support audio playback.
       </audio>
     `;
-
   } else if (mediaPath && project.type === "image") {
-
     media = `
       <img
         loading="lazy"
@@ -164,9 +138,7 @@ function renderProject(project) {
         alt="${title}"
       >
     `;
-
   }
-
 
   const cover = imagePath && project.type !== "video"
     ? `
@@ -178,7 +150,6 @@ function renderProject(project) {
       >
     `
     : "";
-
 
   const link = project.url
     ? `
@@ -192,10 +163,8 @@ function renderProject(project) {
     `
     : "";
 
-
   return `
     <article class="project-item">
-
       ${cover}
 
       ${project.role
@@ -215,25 +184,18 @@ function renderProject(project) {
         : ""}
 
       ${link}
-
     </article>
   `;
-
 }
 
-
 function openCategory(id) {
-
   const category = portfolioData.find(item => item.id === id);
-
   if (!category) return;
 
   document.getElementById("panel-eyebrow").textContent =
     `PORTFOLIO / ${category.number}`;
 
-  document.getElementById("panel-title").textContent =
-    category.title;
-
+  document.getElementById("panel-title").textContent = category.title;
   document.getElementById("panel-description").textContent =
     category.description;
 
@@ -252,27 +214,17 @@ function openCategory(id) {
 
   overlay.classList.add("open");
   overlay.setAttribute("aria-hidden", "false");
-
   document.body.style.overflow = "hidden";
-
   closePanel.focus();
-
 }
-
 
 function closeCategory() {
-
   overlay.classList.remove("open");
-
   overlay.setAttribute("aria-hidden", "true");
-
   document.body.style.overflow = "";
-
 }
 
-
 function escapeHTML(value) {
-
   return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -280,52 +232,28 @@ function escapeHTML(value) {
     '"': "&quot;",
     "'": "&#039;"
   }[char]));
-
 }
-
 
 closePanel.addEventListener("click", closeCategory);
 
-
 overlay.addEventListener("click", event => {
-
-  if (event.target === overlay) {
-    closeCategory();
-  }
-
+  if (event.target === overlay) closeCategory();
 });
-
 
 document.addEventListener("keydown", event => {
-
-  if (event.key === "Escape") {
-    closeCategory();
-  }
-
+  if (event.key === "Escape") closeCategory();
 });
-
 
 menuToggle.addEventListener("click", () => {
-
   const isOpen = navLinks.classList.toggle("open");
-
   menuToggle.setAttribute("aria-expanded", String(isOpen));
-
 });
-
 
 navLinks.querySelectorAll("a").forEach(link => {
-
   link.addEventListener("click", () => {
-
     navLinks.classList.remove("open");
-
     menuToggle.setAttribute("aria-expanded", "false");
-
   });
-
 });
 
-
 loadPortfolioData().finally(renderCategories);
-```
