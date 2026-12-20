@@ -1,4 +1,3 @@
-```javascript
 const grid = document.getElementById("category-grid");
 const overlay = document.getElementById("project-overlay");
 const closePanel = document.getElementById("close-panel");
@@ -261,5 +260,5 @@ navLinks.querySelectorAll("a").forEach(link => {
   });
 });
 
-loadPortfolioData().finally(renderCategories);
-```
+console.log("Portfolio data:", portfolioData);
+renderCategories();
