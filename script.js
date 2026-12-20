@@ -1,4 +1,4 @@
-
+```javascript
 const grid = document.getElementById("category-grid");
 const overlay = document.getElementById("project-overlay");
 const closePanel = document.getElementById("close-panel");
@@ -68,11 +68,22 @@ function renderCategories() {
       data-category="${escapeHTML(category.id)}"
       aria-label="Open ${escapeHTML(category.title)} projects"
     >
-      <div class="category-visual">
+      <div class="category-visual"
+        style="background:#ded8ce; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+
         <img
           src="${categoryImages[category.id]}"
           alt="${escapeHTML(category.title)}"
-          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+          style="
+            position:absolute;
+            inset:0;
+            width:100%;
+            height:100%;
+            object-fit:contain;
+            background:#ded8ce;
+            padding:10px;
+            box-sizing:border-box;
+          "
         >
 
         <span class="card-number" style="z-index:2;">
@@ -132,11 +143,7 @@ function renderProject(project) {
     `;
   } else if (mediaPath && project.type === "image") {
     media = `
-      <img
-        loading="lazy"
-        src="${mediaPath}"
-        alt="${title}"
-      >
+      <img loading="lazy" src="${mediaPath}" alt="${title}">
     `;
   }
 
@@ -153,11 +160,9 @@ function renderProject(project) {
 
   const link = project.url
     ? `
-      <a
-        href="${escapeHTML(project.url)}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a href="${escapeHTML(project.url)}"
+         target="_blank"
+         rel="noopener noreferrer">
         View original project ↗
       </a>
     `
@@ -257,3 +262,4 @@ navLinks.querySelectorAll("a").forEach(link => {
 });
 
 loadPortfolioData().finally(renderCategories);
+```
