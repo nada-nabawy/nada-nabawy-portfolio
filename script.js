@@ -78,9 +78,8 @@ function renderCategories() {
             inset:0;
             width:100%;
             height:100%;
-            object-fit:contain;
+            object-fit:cover;
             background:#ded8ce;
-            padding:10px;
             box-sizing:border-box;
           "
         >
