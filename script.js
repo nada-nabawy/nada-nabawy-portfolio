@@ -1,4 +1,3 @@
-```js
 const grid = document.getElementById("category-grid");
 const overlay = document.getElementById("project-overlay");
 const closePanel = document.getElementById("close-panel");
